@@ -1,0 +1,26 @@
+
+table, th, td {
+  border: 1px solid black;
+  margin: 5px;
+  padding: 1px;
+}
+
+
+.loading-overlay {
+  display: none;          
+  position: fixed;
+  inset: 0;
+
+  backdrop-filter: blur(5px);
+  background: rgba(0, 0, 0, 0.2);
+
+  place-content: center;
+  background-color: transparent;
+  border:none;
+  outline:none
+
+}
+
+.loading-overlay.show {
+  display: grid;         
+}

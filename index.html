@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Mail Demo</title>
+    <script src="index.js" defer></script>
+    <script src="app.js" defer></script>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+  </head>
+
+  <body>
+    <h1>Mail Demo</h1>
+
+    <div class="loading-overlay" id="circle">
+      <button class="loader" type="submit" id="buttonload">
+        <i style="font-size: 40px" class="fa fa-spinner fa-spin"></i>
+      </button>
+    </div>
+
+    <section id="userSection">
+      <h3>Users</h3>
+
+      <form id="userForm" onsubmit="saveUser(event)">
+        <input
+          type="text"
+          name="userName"
+          id="newUserName"
+          placeholder="Enter user name"
+          required
+        />
+        <button type="submit" id="btnAddUser">Add</button>
+      </form>
+    </section>
+
+    <section id="composeSection">
+      <h3>Send Form</h3>
+
+      <form id="composeForm" onsubmit="sendMail(event)">
+        <label>
+          From:
+          <select
+            name="fromUser"
+            id="fromSelect"
+            onchange="renderTo()"
+            required
+          >
+            <option value="">Select</option>
+          </select>
+        </label>
+        <br /><br />
+
+        <label>
+          To:
+          <select name="toUser" id="toSelect" onchange="renderFrom()" required>
+            <option value="">Select</option>
+          </select>
+        </label>
+        <br /><br />
+
+        <label>
+          Subject:
+          <input
+            type="text"
+            name="subject"
+            id="subjectInput"
+            placeholder="Subject"
+            required
+          />
+        </label>
+        <br /><br />
+
+        <label>
+          Message:
+          <textarea
+            name="message"
+            id="messageInput"
+            placeholder="Message"
+            required
+          ></textarea>
+        </label>
+        <br /><br />
+
+        <button type="submit" id="btnSend">Send</button>
+      </form>
+    </section>
+
+    <section id="inboxSection">
+      <h3>Check Inbox</h3>
+
+      <label>
+        For:
+        <select
+          id="forSelect"
+          onchange="
+            renderInbox();
+            renderFavourite();
+          "
+        >
+          <option value="">Select</option>
+        </select>
+      </label>
+
+      <br /><br />
+
+      <table>
+        <thead>
+          <tr>
+            <th>From</th>
+            <th>Subject</th>
+            <th>Message</th>
+            <th>Read / Unread</th>
+            <th>Favourite</th>
+          </tr>
+        </thead>
+        <tbody id="inboxTable"></tbody>
+      </table>
+    </section>
+
+    <section id="favSection">
+      <h3>Favorite Email List</h3>
+
+      <table border="1">
+        <thead>
+          <tr>
+            <th>From</th>
+            <th>Subject</th>
+            <th>Message</th>
+            <th>Read / Unread</th>
+            <th>Unfavourite</th>
+          </tr>
+        </thead>
+        <tbody id="favTable"></tbody>
+      </table>
+    </section>
+  </body>
+</html>
